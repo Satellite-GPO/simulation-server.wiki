@@ -1,13 +1,12 @@
 # Server API
 
+* POST requests
+  
+  All POST handlers expect and return JSONs that are described at the [frontend wiki](https://github.com/Satellite-GPO/gpo-webgui/wiki/Get-Signal-Data)
+  * [ ] `/services/arloste` — **backwards compatibility format** to behave exact same as arloste.cpp
+  * [ ] `/services/signal` — i don't know what it returns and how it calculates and what model is expected
+
 * GET requests
-  * [ ] **Common format** of simulation request
-    ```
-    sim?type={type}&lat={-90..90}&long={-180..180}
-    ```
-  * type -- what user want to get. Type can only be `radiation` for now
-  * Latitude and longtitude's signs are same as at XY  plane: Nothern hemisphere is positive latitude, Southern is negative. Eastern hemisphere is positive latitude, Western is negative. Format is yet undefined
-  * [ ] **Backwards compatibility format** to behave exact same as arloste.cpp
-    ```
-    sim/arloste?lat={-90..90}&tmax={daily max temperature}&tmin={daily min temp}
-    ```
+
+  This type of requests is deprecated and is not being developed anymore. It can be toggled with `--deprecated` option
+  * [x] `sim/arloste?lat={-90..90}&tmax={daily max temperature}&tmin={daily min temp}` — **backwards compatibility format** to behave exact same as arloste.cpp
